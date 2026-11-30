@@ -210,3 +210,77 @@
     width: 100%;
   }
 }
+
+.debug-challenge {
+  margin-top: 24px;
+}
+
+.debug-challenge textarea {
+  width: 100%;
+  min-height: 280px;
+  padding: 18px;
+  margin: 16px 0;
+  background: #1e1e1e;
+  color: #d4d4d4;
+  border: 1px solid #3c3c3c;
+  border-radius: 8px;
+  font-family: "Consolas", monospace;
+  font-size: 15px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+  tab-size: 2;
+}
+
+.debug-challenge textarea:focus {
+  border-color: #646cff;
+}
+
+.debug-challenge button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 6px;
+  background: #646cff;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#debugChallenge
+.debug-challenge button:hover {
+  background: #535bf2;
+}
+
+.test-results {
+  margin-top: 24px;
+}
+
+.test-results h3 {
+  margin-bottom: 16px;
+}
+
+.test-result {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid;
+}
+
+.test-result.passed {
+  background: #eaf8ef;
+  border-color: #a5d6b2;
+  color: #176b35;
+}
+
+.test-result.failed {
+  background: #fff0f0;
+  border-color: #e5aaaa;
+  color: #a12626;
+}
+
+.test-result p {
+  margin: 8px 0 0;
+  font-family: monospace;
+  font-size: 14px;
+}

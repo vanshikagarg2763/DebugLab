@@ -53,12 +53,15 @@ const ChallengeDetailsPage = ()=>{
                 </span>
             </div>
 
-            <pre className="code-block">
-                <code>{challenge?.code}</code>
-            </pre>
+            {challenge.type === "output" && (
+                <>
+                    <pre className="code-block">
+                        <code>{challenge?.code}</code>
+                    </pre>
 
-            <h2 className="question">{challenge?.question}</h2>
-
+                    <h2 className="question">{challenge?.question}</h2>
+                </>
+            )}
             <ChallengeRenderer
                 challenge={challenge}
                 onComplete={handleComplete}
