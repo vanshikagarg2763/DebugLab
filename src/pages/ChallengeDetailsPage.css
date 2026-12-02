@@ -284,3 +284,46 @@
   font-family: monospace;
   font-size: 14px;
 }
+
+.debug-success {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #a5d6b2;
+  border-radius: 8px;
+  background: #eaf8ef;
+  color: #176b35;
+}
+
+.debug-success p {
+  margin: 6px 0 0;
+}
+
+.debug-challenge button {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background 0.2s ease;
+}
+
+.debug-challenge button:first-of-type {
+  background: #646cff;
+  color: white;
+}
+
+.debug-challenge button:first-of-type:hover {
+  background: #535bf2;
+}
+
+.debug-challenge button:last-of-type {
+  background: #e5e7eb;
+  color: #333;
+}
+
+.debug-challenge button:last-of-type:hover {
+  background: #d1d5db;
+}

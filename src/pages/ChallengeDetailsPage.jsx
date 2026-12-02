@@ -65,6 +65,7 @@ const ChallengeDetailsPage = ()=>{
             <ChallengeRenderer
                 challenge={challenge}
                 onComplete={handleComplete}
+                isCompleted={isCompleted}
             />
         </main>
     )

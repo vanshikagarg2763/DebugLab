@@ -1,7 +1,7 @@
 import DebugChallenge from "./DebugChallenge";
 import MCQChallenge from "./MCQChallenge";
 
-const ChallengeRenderer = ({ challenge, onComplete }) => {
+const ChallengeRenderer = ({ challenge, onComplete, isCompleted }) => {
     switch (challenge.type) {
         case "output":
             return (
@@ -17,6 +17,7 @@ const ChallengeRenderer = ({ challenge, onComplete }) => {
                 key={challenge.id}
                 challenge={challenge}
                 onComplete={onComplete}
+                isCompleted={isCompleted}
                 />
             )
 

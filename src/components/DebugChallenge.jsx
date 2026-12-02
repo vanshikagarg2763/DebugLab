@@ -1,6 +1,7 @@
 import { useState } from "react";
+import Editor from "@monaco-editor/react";
 
-const DebugChallenge = ({ challenge, onComplete }) => {
+const DebugChallenge = ({ challenge, onComplete, isCompleted  }) => {
     const [code, setCode] = useState(challenge.code);
     const [results, setResults] = useState([]);
     const [runError, setRunError] = useState("");
@@ -23,7 +24,7 @@ const DebugChallenge = ({ challenge, onComplete }) => {
             });
 
             setResults(results);
-            if (results.every(result => result.passed)) {
+            if (results.every(result => result.passed && !isCompleted)) {
                 onComplete(challenge.id);
             }
             setRunError("");
@@ -33,19 +34,42 @@ const DebugChallenge = ({ challenge, onComplete }) => {
         }
     };
 
+    const handleResetCode = () => {
+        setCode(challenge.code);
+        setResults([]);
+        setRunError("");
+    };
+
     return (
         <div className="debug-challenge">
             <h2>{challenge.question}</h2>
 
-            <textarea
+            <Editor
+                height="300px"
+                language="javascript"
+                theme="vs-dark"
                 value={code}
-                onChange={(event) => setCode(event.target.value)}
-                spellCheck="false"
-                rows={12}
+                onChange={(value) => {
+                    setCode(value || "");
+                    setResults([]);
+                    setRunError("");
+                }}
+                options={{
+                    minimap: { enabled: false },
+                    fontSize: 14,
+                    lineNumbers: "on",
+                    automaticLayout: true,
+                    tabSize: 2,
+                    scrollBeyondLastLine: false
+                }}
             />
 
             <button type="button" onClick={handleRunCode}>
                 Run Code
+            </button>
+
+            <button type="button" onClick={handleResetCode}>
+                Reset Code
             </button>
 
             {runError && (
@@ -58,6 +82,12 @@ const DebugChallenge = ({ challenge, onComplete }) => {
                 <div className="test-results">
                     <h3>Test Results</h3>
                     <div className="test-summary">
+                        {results.length > 0 && results.every(result => result.passed) && (
+                            <div className="debug-success">
+                                <strong>Challenge completed!</strong>
+                                <p>All test cases passed. Great work!</p>
+                            </div>
+                        )}
                         <strong>
                             {results.filter(result => result.passed).length} / {results.length} 
                             {" "}Test Cases Passed
